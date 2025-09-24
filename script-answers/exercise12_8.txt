@@ -1,0 +1,179 @@
+Script started on 2025-09-09 12:56:01-04:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="120" LINES="30"]
+[?2004h]0;samme@No1: /mnt/c/Users/samme/part-12/todo-app/todo-backend[01;32msamme@No1[00m:[01;34m/mnt/c/Users/samme/part-12/todo-app/todo-backend[00m$ docker compoe [K[K[Kose -f docker.[K-coim[K[Kmpose.d[Kdev.yml - [K[Kup -v
+[?2004lunknown shorthand flag: 'v' in -v
+[?2004h]0;samme@No1: /mnt/c/Users/samme/part-12/todo-app/todo-backend[01;32msamme@No1[00m:[01;34m/mnt/c/Users/samme/part-12/todo-app/todo-backend[00m$ docker compose -f docker-compose.dev.yml up -v[Kd
+[?2004l[1A[1B[0G[?25l[+] Running 2/2
+ [32m✔[0m Network todo-backend_default      [32mCreated[0m                                                                       [34m0.0s [0m
+ [32m✔[0m Volume "todo-backend_mongo_data"  [32mCreated[0m                                                                       [34m0.0s [0m
+[?25h[1A[1A[1A[0G[?25l[+] Running 3/3
+ [32m✔[0m Network todo-backend_default      [32mCreated[0m                                                                       [34m0.0s [0m
+ [32m✔[0m Volume "todo-backend_mongo_data"  [32mCreated[0m                                                                       [34m0.0s [0m
+ [32m✔[0m Container todo-backend-mongo-1    [32mCreated[0m                                                                       [34m0.1s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 2/3
+ [32m✔[0m Network todo-backend_default      [32mCreated[0m                                                                       [34m0.0s [0m
+ [32m✔[0m Volume "todo-backend_mongo_data"  [32mCreated[0m                                                                       [34m0.0s [0m
+ [33m⠙[0m Container todo-backend-mongo-1    Starting                                                                      [34m0.2s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 2/3
+ [32m✔[0m Network todo-backend_default      [32mCreated[0m                                                                       [34m0.0s [0m
+ [32m✔[0m Volume "todo-backend_mongo_data"  [32mCreated[0m                                                                       [34m0.0s [0m
+ [33m⠹[0m Container todo-backend-mongo-1    Starting                                                                      [34m0.3s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 2/3
+ [32m✔[0m Network todo-backend_default      [32mCreated[0m                                                                       [34m0.0s [0m
+ [32m✔[0m Volume "todo-backend_mongo_data"  [32mCreated[0m                                                                       [34m0.0s [0m
+ [33m⠸[0m Container todo-backend-mongo-1    Starting                                                                      [34m0.4s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[34m[+] Running 3/3[0m
+ [32m✔[0m Network todo-backend_default      [32mCreated[0m                                                                       [34m0.0s [0m
+ [32m✔[0m Volume "todo-backend_mongo_data"  [32mCreated[0m                                                                       [34m0.0s [0m
+ [32m✔[0m Container todo-backend-mongo-1    [32mStarted[0m                                                                       [34m0.4s [0m
+[?25h[?2004h]0;samme@No1: /mnt/c/Users/samme/part-12/todo-app/todo-backend[01;32msamme@No1[00m:[01;34m/mnt/c/Users/samme/part-12/todo-app/todo-backend[00m$ docker compose ls -a
+[?2004lNAME                STATUS              CONFIG FILES
+todo-backend        running(1)          /mnt/c/Users/samme/part-12/todo-app/todo-backend/docker-compose.dev.yml
+[?2004h]0;samme@No1: /mnt/c/Users/samme/part-12/todo-app/todo-backend[01;32msamme@No1[00m:[01;34m/mnt/c/Users/samme/part-12/todo-app/todo-backend[00m$ docker exec 0[K-it todo-backend bash
+[?2004lError response from daemon: No such container: todo-backend
+[?2004h]0;samme@No1: /mnt/c/Users/samme/part-12/todo-app/todo-backend[01;32msamme@No1[00m:[01;34m/mnt/c/Users/samme/part-12/todo-app/todo-backend[00m$ docker ps
+[?2004lCONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS         PORTS                                           NAMES
+0322b803af40   mongo     "docker-entrypoint.s…"   3 minutes ago   Up 3 minutes   0.0.0.0:3456->27017/tcp, [::]:3456->27017/tcp   todo-backend-mongo-1
+[?2004h]0;samme@No1: /mnt/c/Users/samme/part-12/todo-app/todo-backend[01;32msamme@No1[00m:[01;34m/mnt/c/Users/samme/part-12/todo-app/todo-backend[00m$ docker exec -it todo-backenv[Kd-mongo-1 bash
+[?2004l[?2004hroot@0322b803af40:/# mongosh
+[?2004l]0;mongosh mongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000Current Mongosh Log ID:	68c05d5325c22861aafa334f
+Connecting to:		[1m[32mmongodb://127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.5.7[0m
+Using MongoDB:		8.0.13
+[1m[33mUsing Mongosh[0m:		2.5.7
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+
+To help improve our products, anonymous usage data is collected and sent to MongoDB periodically (https://www.mongodb.com/legal/privacy-policy).
+You can opt-out by running the disableTelemetry() command.
+
+[1G[0J [1G[?2004h[1G[0Jtest> [7G-u root -p example
+Uncaught:
+[1m[31mSyntaxError[0m: Missing semicolon. (1:2)
+
+[0m[31m[1m>[22m[39m[90m 1 |[39m [33m-[39mu root [33m-[39mp example
+ [90m   |[39m   [31m[1m^[22m[39m
+ [90m 2 |[39m[0m
+
+[1G[0Jtest> [7G-u root
+Uncaught:
+[1m[31mSyntaxError[0m: Missing semicolon. (1:2)
+
+[0m[31m[1m>[22m[39m[90m 1 |[39m [33m-[39mu root
+ [90m   |[39m   [31m[1m^[22m[39m
+ [90m 2 |[39m[0m
+
+[1G[0Jtest> [7Gshow dbs
+Uncaught [1m[31mMongoServerError[0m[1m[31m[Unauthorized][0m: Command listDatabases requires authentication
+[1G[0Jtest> [7G-u; root [1G[0Jtest> -u; root[15G
+Uncaught [1m[31mReferenceError[0m: u is not defined
+[1G[0Jtest> [7G-u:r[1G[0Jtest> -u:[10G[1G[0Jtest> -u[9G;root
+Uncaught [1m[31mReferenceError[0m: u is not defined
+[1G[0Jtest> [7G-u:root
+Uncaught:
+[1m[31mSyntaxError[0m: Missing semicolon. (1:2)
+
+[0m[31m[1m>[22m[39m[90m 1 |[39m [33m-[39mu[33m:[39mroot
+ [90m   |[39m   [31m[1m^[22m[39m
+ [90m 2 |[39m[0m
+
+[1G[0Jtest> [7Gexot[1G[0Jtest> exo[10G[1G[0Jtest> ex[9Git
+[?2004l[?2004hroot@0322b803af40:/# mongosh -u root -p example
+[?2004l]0;mongosh mongodb://<credentials>@127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000Current Mongosh Log ID:	68c05e0e278def9e0cfa334f
+Connecting to:		[1m[32mmongodb://<credentials>@127.0.0.1:27017/?directConnection=true&serverSelectionTimeoutMS=2000&appName=mongosh+2.5.7[0m
+Using MongoDB:		8.0.13
+[1m[33mUsing Mongosh[0m:		2.5.7
+
+For mongosh info see: https://www.mongodb.com/docs/mongodb-shell/
+
+[1G[0J [1G[?2004h[1m[33m------[0m
+   [1m[33mThe server generated these startup warnings when booting[0m
+   2025-09-09T16:57:12.761+00:00: Using the XFS filesystem is strongly recommended with the WiredTiger storage engine. See http://dochub.mongodb.org/core/prodnotes-filesystem
+   2025-09-09T16:57:13.090+00:00: For customers running the current memory allocator, we suggest changing the contents of the following sysfsFile
+   2025-09-09T16:57:13.090+00:00: For customers running the current memory allocator, we suggest changing the contents of the following sysfsFile
+   2025-09-09T16:57:13.090+00:00: We suggest setting the contents of sysfsFile to 0.
+   2025-09-09T16:57:13.090+00:00: vm.max_map_count is too low
+   2025-09-09T16:57:13.090+00:00: We suggest setting swappiness to 0 or 1, as swapping can cause performance problems.
+[1m[33m------[0m
+
+[1G[0Jtest> [7Gshow dw[1G[0Jtest> show d[13Gbs
+[1madmin[0m         100.00 KiB
+[1mconfig[0m         12.00 KiB
+[1mlocal[0m          72.00 KiB
+[1mthe_database[0m   40.00 KiB
+[1G[0Jtest> [7Guse the_database
+switched to db the_database
+[1G[0Jthe_database> [15Gshow collections
+[1mtodos[0m
+[1G[0Jthe_database> [15Gdb.todos.find({})
+[
+  {
+    _id: ObjectId([32m'68c05c675d24c5c349fa3350'[39m),
+    text: [32m'Write code'[39m,
+    done: [33mtrue[39m
+  },
+  {
+    _id: ObjectId([32m'68c05c675d24c5c349fa3351'[39m),
+    text: [32m'Learn about containers'[39m,
+    done: [33mfalse[39m
+  }
+]
+[1G[0Jthe_database> [15Gdb.t[1G[0Jthe_database> db.[18Gthe_database.insert[1G[0Jthe_database> db.the_database.inser[36G[1G[0Jthe_database> db.the_database.inse[35G[1G[0Jthe_database> db.the_database.ins[34G[1G[0Jthe_database> db.the_database.in[33G[1G[0Jthe_database> db.the_database.i[32G[1G[0Jthe_database> db.the_database.[31G[1G[0Jthe_database> db.the_database[30G[1G[0Jthe_database> db.the_databas[29G[1G[0Jthe_database> db.the_databa[28G[1G[0Jthe_database> db.the_datab[27G[1G[0Jthe_database> db.the_data[26G[1G[0Jthe_database> db.the_dat[25G[1G[0Jthe_database> db.the_da[24G[1G[0Jthe_database> db.the_d[23G[1G[0Jthe_database> db.the_[22G[1G[0Jthe_database> db.the[21G[1G[0Jthe_database> db.th[20G[1G[0Jthe_database> db.t[19Goid[1G[0Jthe_database> db.toi[21G[1G[0Jthe_database> db.to[20Gdos.inserOne[1G[0Jthe_database> db.todos.inserOn[31G[1G[0Jthe_database> db.todos.inserO[30G[1G[0Jthe_database> db.todos.inser[29GtOne({ text[33mtext[39m: [32m"[39m[32mI[39m[32mn[39m[32mc[39m[32mr[39m[32me[39m[32ma[39m[32ms[39m[32me[39m [32mt[39m[32mh[39m[32me[39m [32mn[39m[32mu[39m[32mm[39m[32mb[39m[32me[39m[32mr[39m [32mo[39m[32mf[39m [32mt[39m[32mo[39m[32mo[39m[32ml[39m[32ms[39m [32mi[39m[32mn[39m [32mm[39m[32my[39m [32mt[39m[32mo[39m[32mo[39m[32ml[39m[32mb[39m[32me[39m[32ml[39m[32mt[39m[1D[1D[1D[1D[1G[0Jthe_database> db.todos.insertOne({ [33mtext[39m: [32m"Increase the number of tools in my tool belt[39m[83G[1C[1C[1C[1C[32m"[39m, d[36mdo[39mdone: fals[33mfalse[39m, createdAt[33mcreatedAt[39m: ne[36mnew[39mnewDat[1G[0Jthe_database> db.todos.insertOne({ [33mtext[39m: [32m"Increase the number of tools in my tool belt"[39m, [33mdone[39m: [33mfalse[39m, [33mcreatedAt[39m: newDate [1G()[1D[1A[1G[0Jthe_database> db.todos.insertOne({ [33mtext[39m: [32m"Increase the number of tools in my tool belt"[39m, [33mdone[39m: [33mfalse[39m, [33mcreatedAt[39m: newDate[44m([49m)[2G[1D[1A[1G[0Jthe_database> db.todos.insertOne({ [33mtext[39m: [32m"Increase the number of tools in my tool belt"[39m, [33mdone[39m: [33mfalse[39m, [33mcreatedAt[39m: newDate([44m)[49m[1G[1A[1G[0Jthe_database> db.todos.insertOne({ [33mtext[39m: [32m"Increase the number of tools in my tool belt"[39m, [33mdone[39m: [33mfalse[39m, [33mcreatedAt[39m: newDate()[120G[1A[1G[0Jthe_database> db.todos.insertOne({ [33mtext[39m: [32m"Increase the number of tools in my tool belt"[39m, [33mdone[39m: [33mfalse[39m, [33mcreatedAt[39m: newDate()[120G[1A[1D[1D[1D[1G[0Jthe_database> db.todos.insertOne({ [33mtext[39m: [32m"Increase the number of tools in my tool belt"[39m, [33mdone[39m: [33mfalse[39m, [33mcreatedAt[39m: [36mnew[39m [36mDate[39m()[118G[1A[1C[1C[1G[0Jthe_database> db.todos.insertOne({ [33mtext[39m: [32m"Increase the number of tools in my tool belt"[39m, [33mdone[39m: [33mfalse[39m, [33mcreatedAt[39m: [36mnew[39m [36mDate[39m()[1G[1C[1A[1G[0Jthe_database> db.todos.insertOne({ [33mtext[39m: [32m"Increase the number of tools in my tool belt"[39m, [33mdone[39m: [33mfalse[39m, [33mcreatedAt[39m: [36mnew[39m [36mDate[39m([44m)[49m[2G[1C[1A[1G[0Jthe_database> db.todos.insertOne({ [33mtext[39m: [32m"Increase the number of tools in my tool belt"[39m, [33mdone[39m: [33mfalse[39m, [33mcreatedAt[39m: [36mnew[39m [36mDate[39m[44m([49m)[3G[1C[1A[1G[0Jthe_database> db.todos.insertOne({ [33mtext[39m: [32m"Increase the number of tools in my tool belt"[39m, [33mdone[39m: [33mfalse[39m, [33mcreatedAt[39m: [36mnew[39m [36mDate[39m()[4G })
+{
+  acknowledged: [33mtrue[39m,
+  insertedId: ObjectId([32m'68c05ed6278def9e0cfa3350'[39m)
+}
+[1G[0Jthe_database> [15Gdb.todos.find({})
+[
+  {
+    _id: ObjectId([32m'68c05c675d24c5c349fa3350'[39m),
+    text: [32m'Write code'[39m,
+    done: [33mtrue[39m
+  },
+  {
+    _id: ObjectId([32m'68c05c675d24c5c349fa3351'[39m),
+    text: [32m'Learn about containers'[39m,
+    done: [33mfalse[39m
+  },
+  {
+    _id: ObjectId([32m'68c05ed6278def9e0cfa3350'[39m),
+    text: [32m'Increase the number of tools in my tool belt'[39m,
+    done: [33mfalse[39m,
+    createdAt: ISODate('2025-09-09T17:07:34.838Z')
+  }
+]
+[1G[0Jthe_database> [15Gexit
+[?2004l[?2004hroot@0322b803af40:/# exit
+[?2004lexit
+[?2004h]0;samme@No1: /mnt/c/Users/samme/part-12/todo-app/todo-backend[01;32msamme@No1[00m:[01;34m/mnt/c/Users/samme/part-12/todo-app/todo-backend[00m$ docker compose -f docke-[Kr-compose.dev.yml down -v
+[?2004l[1A[1B[0G[?25l[+] Running 0/1
+ [33m⠋[0m Container todo-backend-mongo-1  Stopping                                                                        [34m0.1s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠙[0m Container todo-backend-mongo-1  Stopping                                                                        [34m0.2s [0m
+[?25h[1A[1A[0G[?25l[+] Running 0/1
+ [33m⠹[0m Container todo-backend-mongo-1  Stopping                                                                        [34m0.3s [0m
+[?25h[1A[1A[0G[?25l[34m[+] Running 1/1[0m
+ [32m✔[0m Container todo-backend-mongo-1  [32mRemoved[0m                                                                         [34m0.4s [0m
+[?25h[1A[1A[0G[?25l[+] Running 2/3
+ [32m✔[0m Container todo-backend-mongo-1  [32mRemoved[0m                                                                         [34m0.4s [0m
+ [33m⠋[0m Network todo-backend_default    Removing                                                                        [34m0.1s [0m
+ [32m✔[0m Volume todo-backend_mongo_data  [32mRemoved[0m                                                                         [34m0.0s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 2/3
+ [32m✔[0m Container todo-backend-mongo-1  [32mRemoved[0m                                                                         [34m0.4s [0m
+ [33m⠙[0m Network todo-backend_default    Removing                                                                        [34m0.2s [0m
+ [32m✔[0m Volume todo-backend_mongo_data  [32mRemoved[0m                                                                         [34m0.0s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 2/3
+ [32m✔[0m Container todo-backend-mongo-1  [32mRemoved[0m                                                                         [34m0.4s [0m
+ [33m⠹[0m Network todo-backend_default    Removing                                                                        [34m0.3s [0m
+ [32m✔[0m Volume todo-backend_mongo_data  [32mRemoved[0m                                                                         [34m0.0s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[+] Running 2/3
+ [32m✔[0m Container todo-backend-mongo-1  [32mRemoved[0m                                                                         [34m0.4s [0m
+ [33m⠸[0m Network todo-backend_default    Removing                                                                        [34m0.4s [0m
+ [32m✔[0m Volume todo-backend_mongo_data  [32mRemoved[0m                                                                         [34m0.0s [0m
+[?25h[1A[1A[1A[1A[0G[?25l[34m[+] Running 3/3[0m
+ [32m✔[0m Container todo-backend-mongo-1  [32mRemoved[0m                                                                         [34m0.4s [0m
+ [32m✔[0m Network todo-backend_default    [32mRemoved[0m                                                                         [34m0.4s [0m
+ [32m✔[0m Volume todo-backend_mongo_data  [32mRemoved[0m                                                                         [34m0.0s [0m
+[?25h[?2004h]0;samme@No1: /mnt/c/Users/samme/part-12/todo-app/todo-backend[01;32msamme@No1[00m:[01;34m/mnt/c/Users/samme/part-12/todo-app/todo-backend[00m$ exit
+[?2004lexit
+
+Script done on 2025-09-09 13:09:06-04:00 [COMMAND_EXIT_CODE="0"]

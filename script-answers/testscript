@@ -1,0 +1,10 @@
+Script started on 2025-09-08 12:33:24-04:00 [TERM="xterm-256color" TTY="/dev/pts/4" COLUMNS="120" LINES="30"]
+To run a command as administrator (user "root"), use "sudo <command>".
+See "man sudo_root" for details.
+
+[?2004h]0;samme@No1: /mnt/c/Users/samme/part-12/script-answers[01;32msamme@No1[00m:[01;34m/mnt/c/Users/samme/part-12/script-answers[00m$ echo "hello"[K No1is"
+[?2004lhello No1is
+[?2004h]0;samme@No1: /mnt/c/Users/samme/part-12/script-answers[01;32msamme@No1[00m:[01;34m/mnt/c/Users/samme/part-12/script-answers[00m$ exit
+[?2004lexit
+
+Script done on 2025-09-08 12:33:39-04:00 [COMMAND_EXIT_CODE="0"]

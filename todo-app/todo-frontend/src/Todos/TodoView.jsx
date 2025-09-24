@@ -12,6 +12,8 @@ const TodoView = () => {
     setTodos(data)
   }
 
+  console.log(todos)
+
   useEffect(() => {
     refreshTodos()
   }, [])
